@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="description" content="A small, friendly place to share updates and talk with people.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' http://localhost:4173 http://127.0.0.1:4173 https://*.onrender.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>MessenGa — your people, your place</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MessenGa home">
+        <span class="brand-mark" aria-hidden="true">m.</span>
+        <span>MessenGa</span>
+      </a>
+      <div class="topbar-right">
+        <span class="connection" id="connection-status" role="status" aria-live="polite"><span class="connection-dot"></span><span id="connection-label">checking the server...</span></span>
+        <button class="button button-quiet" id="profile-button" type="button" hidden>My profile</button>
+        <button class="button button-quiet" id="logout-button" type="button" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="sparkle">✳</span> A PLACE TO BE YOURSELF</p>
+          <h1 id="welcome-title">The good stuff<br>happens <em>together.</em></h1>
+          <p class="welcome-text">A quieter corner for your thoughts, your people, and the little moments in between.</p>
+          <div class="people-note"><span class="note-avatars" aria-hidden="true"><i>J</i><i>A</i><i>M</i></span><span>Your people are just a hello away.</span></div>
+        </div>
+        <div class="doodle-card" aria-hidden="true">
+          <span class="doodle-sun">☼</span>
+          <span class="doodle-line">good things<br>grow here</span>
+          <span class="doodle-sprout">✳</span>
+          <span class="doodle-caption">MAKE YOURSELF AT HOME</span>
+        </div>
+      </section>
+
+      <section class="auth-card" id="auth-card" aria-labelledby="auth-title">
+        <div class="auth-heading">
+          <p class="eyebrow">YOUR SPACE IS WAITING</p>
+          <h2 id="auth-title">Come on in</h2>
+          <p>Pick up where you left off, or start something new.</p>
+        </div>
+        <div class="auth-tabs" role="tablist" aria-label="Account options">
+          <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true">Log in</button>
+          <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="auth-form">
+          <label for="username">Username</label>
+          <div class="input-wrap"><span aria-hidden="true">@</span><input id="username" name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" placeholder="yourname" required></div>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="72" placeholder="At least 12 characters" required>
+          <div id="display-name-field" hidden>
+            <label for="display-name">Name people will see</label>
+            <input id="display-name" name="displayName" maxlength="40" placeholder="Your name">
+          </div>
+          <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+          <button class="button button-primary button-wide" id="auth-submit" type="submit">Log in <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="auth-footnote"><span aria-hidden="true">✦</span> Your conversations are just between you and them.</p>
+      </section>
+
+      <section class="app-grid" id="social-app" hidden>
+        <section class="feed-column" aria-labelledby="feed-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">THE NEIGHBORHOOD</p><h2 id="feed-title">Your feed <span class="heading-dot">✳</span></h2></div>
+            <div class="feed-tabs" role="group" aria-label="Feed filter">
+              <button class="feed-tab active" data-scope="all" type="button">Everyone</button>
+              <button class="feed-tab" data-scope="following" type="button">Following</button>
+            </div>
+          </div>
+          <form class="compose-card" id="post-form">
+            <div class="compose-avatar" id="compose-avatar" aria-hidden="true">Y</div>
+            <div class="compose-content">
+              <label class="sr-only" for="post-body">Write a post</label>
+              <textarea id="post-body" name="body" maxlength="500" rows="3" placeholder="What's on your mind today?" required></textarea>
+              <div class="compose-actions"><span class="char-count" id="post-count">0 / 500</span><button class="button button-primary" type="submit">Share a thought <span aria-hidden="true">↗</span></button></div>
+            </div>
+          </form>
+          <p class="form-message" id="post-message" role="status" aria-live="polite"></p>
+          <div class="post-list" id="post-list" aria-live="polite"></div>
+        </section>
+
+        <aside class="message-column" aria-labelledby="messages-title">
+          <section class="people-card" aria-labelledby="people-title">
+            <div class="section-heading compact-heading"><div><p class="eyebrow">FIND YOUR PEOPLE</p><h2 id="people-title">Discover <span class="heading-dot">✳</span></h2></div></div>
+            <form class="people-search" id="people-search-form">
+              <label class="sr-only" for="people-query">Search usernames</label>
+              <div class="input-wrap"><span aria-hidden="true">@</span><input id="people-query" name="query" minlength="2" maxlength="24" pattern="[A-Za-z0-9_]{2,24}" placeholder="Search usernames" required></div>
+              <button class="button button-outline" type="submit">Find</button>
+            </form>
+            <div class="people-results" id="people-results" aria-live="polite"></div>
+            <div class="profile-preview" id="profile-preview" hidden></div>
+            <p class="form-message" id="people-status" role="status" aria-live="polite"></p>
+          </section>
+          <div class="section-heading message-heading"><div><p class="eyebrow">JUST BETWEEN YOU TWO</p><h2 id="messages-title">Say hello <span class="heading-heart">♥</span></h2></div></div>
+          <div class="message-card">
+            <div class="inbox">
+              <div class="inbox-heading"><strong>Your conversations</strong><button class="text-button" id="refresh-inbox" type="button">Refresh</button></div>
+              <div class="conversation-list" id="conversation-list" aria-live="polite"><p class="message-empty">Your messages will show up here.</p></div>
+            </div>
+            <p class="card-intro">Good conversations start somewhere. Find someone by their username and send them a note.</p>
+            <form class="recipient-form" id="recipient-form">
+              <label for="recipient-username">Their username</label>
+              <div class="recipient-row"><div class="input-wrap"><span aria-hidden="true">@</span><input id="recipient-username" name="recipient" pattern="[A-Za-z0-9_]{3,24}" maxlength="24" placeholder="friendname" required></div><button class="button button-outline" type="submit">Open</button></div>
+            </form>
+            <div class="conversation" id="conversation" hidden>
+              <div class="conversation-title" id="conversation-title"></div>
+              <div class="message-list" id="message-list" aria-live="polite"></div>
+              <form class="message-compose" id="message-form">
+                <label class="sr-only" for="message-body">Write a message</label>
+                <textarea id="message-body" maxlength="2000" rows="2" placeholder="Write something kind..." required></textarea>
+                <button class="button button-primary button-wide" type="submit">Send message <span aria-hidden="true">↗</span></button>
+              </form>
+            </div>
+            <p class="form-message" id="message-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="kindness-note"><span class="note-icon" aria-hidden="true">✿</span><p><strong>A gentle reminder</strong><br>Be kind. Be curious. Be you.</p></div>
+        </aside>
+      </section>
+
+      <footer class="footer"><span>Made for the little moments.</span><span>✿</span></footer>
+    </main>
+    <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-dialog-title">
+      <form class="profile-form" id="profile-form">
+        <button class="dialog-close" id="profile-close" type="button" aria-label="Close profile editor">×</button>
+        <p class="eyebrow">A LITTLE ABOUT YOU</p>
+        <h2 id="profile-dialog-title">Your profile</h2>
+        <label for="profile-display-name">Display name</label>
+        <input id="profile-display-name" name="displayName" maxlength="40" required>
+        <label for="profile-bio">A few words about you</label>
+        <textarea id="profile-bio" name="bio" maxlength="160" rows="3" placeholder="What brings you here?"></textarea>
+        <p class="form-message" id="profile-status" role="status" aria-live="polite"></p>
+        <button class="button button-primary button-wide" type="submit">Save profile <span aria-hidden="true">↗</span></button>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "messen-ga",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "cross-env USE_IN_MEMORY_DB=true JWT_SECRET=local-only-development-secret-change-me node --watch backend/server.js",
+    "frontend": "node scripts/serve-frontend.js",
+    "test": "node --test backend/server.test.js",
+    "stress": "node scripts/stress-test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "cross-env": "^10.0.0",
+    "pg-mem": "^3.0.5"
+  }
+}
