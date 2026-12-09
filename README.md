@@ -2,6 +2,14 @@
 
 A social app with a responsive static HTML/CSS/JavaScript frontend, a Node.js API, and PostgreSQL. Members can create profiles, discover and follow people, share and discuss posts, and exchange direct messages by username.
 
+## Live deployment
+
+- App: https://james-the-maker.github.io/MessenGa/
+- API: https://messenga-api.onrender.com
+- Source: https://github.com/James-the-maker/MessenGa (public repository)
+
+The app and API are deployed on free tiers. The API may sleep between requests, and the current free PostgreSQL database is scheduled to expire on January 8, 2027. Upgrade the database before that date to keep it and its data; this free-tier deployment is a preview, not production-grade hosting.
+
 ## Run locally
 
 Requirements: Node.js 22 or newer and npm.
@@ -25,9 +33,9 @@ Run the API tests with `npm test`. With the development server running, run the 
 
 1. Push this project to a GitHub repository and create a Render Blueprint from it using `render.yaml`.
 2. The blueprint provisions a Node web service and PostgreSQL database. Render generates `JWT_SECRET`; keep it private and stable.
-3. Replace `YOUR_GITHUB_USERNAME` in `FRONTEND_ORIGINS` with the exact GitHub Pages origin, such as `https://example.github.io` (include the repository path only in the frontend URL, not the origin).
+3. `FRONTEND_ORIGINS` is configured for `https://james-the-maker.github.io`. If you change the Pages owner/domain, update this origin (do not include the repository path).
 4. Configure the GitHub Pages source to use GitHub Actions. The workflow at `.github/workflows/pages.yml` publishes the `frontend` folder on pushes to `main`.
-5. Set `frontend/config.js`'s `apiBaseUrl` to the Render API origin, such as `https://messenga-api.onrender.com`, and push the change. This URL is public configuration, not a secret.
+5. `frontend/config.js` is configured with the current API origin, `https://messenga-api.onrender.com`. If the Render service URL changes, update and push the new public URL.
 
 Render's free service/database availability, limits, and persistence depend on the current Render plan. The checked-in blueprint uses free tiers as a no-cost starting point, not a production plan. A hosted deployment is not created by this repository alone; it requires GitHub/Render accounts and completing their setup.
 
@@ -52,11 +60,11 @@ Render's free service/database availability, limits, and persistence depend on t
 
 This is a deployable product foundation, not a fully operated production service. Complete and verify these items for the chosen hosting provider before inviting users:
 
-- Replace the Render free plans with a durable paid database and an always-on API plan; enable automated backups and test recovery. Free-tier sleep/expiry/availability make it unsuitable for a production service.
-- Set the exact Pages origin in `FRONTEND_ORIGINS`, configure the real Render API URL in `frontend/config.js`, and verify both hosted services over HTTPS.
+- Replace the Render free plans with a durable paid database and an always-on API plan; enable automated backups and test recovery. The current database expires January 8, 2027 and the free API can sleep.
+- If changing domains, set the exact Pages origin in `FRONTEND_ORIGINS` and the API URL in `frontend/config.js`, then verify both hosted services over HTTPS.
 - Add email verification and account recovery with a configured mail provider; this project intentionally does not collect email addresses.
 - Add an object-storage service and media moderation before adding user-uploaded photos/videos; uploads are not supported.
 - Add abuse reporting/moderation workflows, privacy/legal policies, operational monitoring/alerting, and a shared rate-limit store before scaling to multiple API instances. Current rate limits are process-local.
 - Test with a real managed PostgreSQL instance and the provider's actual deployment environment; the automated API tests use an in-memory PostgreSQL emulator.
 
-No hosting account, credentials, managed database, or live deployment was available in this workspace, so the app has not been published or verified on GitHub Pages or Render.
+The current free-tier deployment was verified, but production readiness still depends on the external services and operational setup listed above.
