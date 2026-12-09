@@ -18,5 +18,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: node --check backend/server.js && node --check frontend/app.js && node --check scripts/stress-test.js && node --check scripts/serve-frontend.js
+      - run: node --check backend/server.js && node --check frontend/app.js && node --check scripts/stress-test.js && node --check scripts/dual-instance-stress-test.js && node --check scripts/serve-frontend.js
       - run: npm audit --audit-level=high
+      - run: npm run stress:dual

@@ -29,6 +29,8 @@ Keep both processes running, then open `http://127.0.0.1:8000`. The header repor
 
 Run the API tests with `npm test`. With the development server running, run the bounded local-only stress test with `npm run stress`. It defaults to 120 requests at up to 12 concurrent workers. To choose another bound, set `STRESS_REQUESTS` (1–1000) and `STRESS_CONCURRENCY` (1–25). The script rejects non-loopback hosts.
 
+Run `npm run stress:dual` to start two local API listeners sharing one in-memory PostgreSQL-compatible database, verify cross-instance sessions/feed/follows/likes/comments/messages/inbox, then send 120 bounded requests at 12-way concurrency. This checks application-level shared-state behavior, not separate cloud machines or production capacity; it sends no traffic to the hosted service.
+
 ## Deploy the backend to Render
 
 1. Push this project to a GitHub repository and create a Render Blueprint from it using `render.yaml`.
