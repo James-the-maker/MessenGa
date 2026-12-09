@@ -36,6 +36,7 @@ Render's free service/database availability, limits, and persistence depend on t
 - Production requires `DATABASE_URL` and a private `JWT_SECRET` of at least 32 characters. Render generates the secret and supplies the database connection.
 - `FRONTEND_ORIGINS` is a comma-separated allowlist of browser origins. The API defaults to local development origins.
 - `TRUST_PROXY=1` enables one trusted proxy hop for Render's forwarded client IPs and rate limiting.
+- Render's internal Postgres endpoint uses self-signed TLS. The blueprint sets `PGSSLMODE=require`, which encrypts the connection but does not validate that certificate; Render documents that internal endpoints do not support certificate-verifying SSL modes.
 - Passwords are hashed with bcrypt; API validation limits passwords to 72 UTF-8 bytes to match bcrypt's effective input limit. Signed bearer tokens expire after seven days and are revocable. Authentication, general API, and messaging routes have rate limits.
 - Use HTTPS for the hosted frontend and API. Do not commit credentials or tokens.
 - GitHub Pages hosts only the static client; the API and PostgreSQL database run separately.

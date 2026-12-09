@@ -18,7 +18,9 @@ services:
           name: messenga-db
           property: connectionString
       - key: FRONTEND_ORIGINS
-        value: https://YOUR_GITHUB_USERNAME.github.io
+        value: https://james-the-maker.github.io
+      - key: PGSSLMODE
+        value: require
 
 databases:
   - name: messenga-db

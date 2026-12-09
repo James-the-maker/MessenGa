@@ -26,9 +26,14 @@ export async function createPool({ useInMemoryDb = false } = {}) {
   if (!process.env.DATABASE_URL) {
     throw new Error("DATABASE_URL is required.");
   }
+  const ssl = process.env.PGSSLMODE === "require"
+    ? { rejectUnauthorized: false }
+    : process.env.NODE_ENV === "production"
+      ? { rejectUnauthorized: true }
+      : undefined;
   return new Pool({
     connectionString: process.env.DATABASE_URL,
-    ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: true } : undefined,
+    ssl,
   });
 }
 
